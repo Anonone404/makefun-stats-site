@@ -1,12 +1,12 @@
 // Own canvas charts for NusaData. No library: two small draw functions,
 // bar and line, with crisp rendering on high-density screens.
 
-const INK = '#14213d';
-const MUTED = '#5b6b7f';
-const GRID = '#d9dee7';
-const NAVY = '#0f2a4a';
-const AMBER = '#d97706';
-const SLATE = '#475569';
+const INK = '#2a2320';
+const MUTED = '#6b5f55';
+const GRID = '#ddd3c0';
+const WINE = '#6f1d2c';
+const BRASS = '#9c7c1e';
+const GREY = '#6f6a63';
 
 function setup(canvas, height) {
   const dpr = window.devicePixelRatio || 1;
@@ -48,8 +48,8 @@ function formatTick(v) {
 }
 
 function barColor(i, count, highlight) {
-  if (highlight !== undefined && i === highlight) return AMBER;
-  return i === count - 1 ? NAVY : SLATE;
+  if (highlight !== undefined && i === highlight) return BRASS;
+  return i === count - 1 ? WINE : GREY;
 }
 
 export function drawHorizontalBarChart(canvas, series, options = {}) {
@@ -70,10 +70,10 @@ export function drawHorizontalBarChart(canvas, series, options = {}) {
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     ctx.fillText(point.label, padL - 8, y);
-    // Highlight one row in navy when requested; otherwise the first row.
+    // Highlight one row in wine when requested; otherwise the first row.
     ctx.fillStyle = options.highlight !== undefined
-      ? (i === options.highlight ? NAVY : SLATE)
-      : (i === 0 ? NAVY : SLATE);
+      ? (i === options.highlight ? WINE : GREY)
+      : (i === 0 ? WINE : GREY);
     ctx.fillRect(padL, y - 11, Math.max(barW, 2), 22);
     ctx.fillStyle = INK;
     ctx.textAlign = 'left';
@@ -82,17 +82,19 @@ export function drawHorizontalBarChart(canvas, series, options = {}) {
 }
 
 // Annotations: options.annotations = [{ index, lines: ['...'] }].
-// Each annotation is drawn in amber above the annotated point or bar, one
+// Each annotation is drawn in brass above the annotated point or bar, one
 // line per entry, so a chart can name the event behind a spike or a dip.
-// Callers that annotate a tall bar should also pass options.padTop so the
-// lines have room above the plot.
+// The lines sit 30px above the anchor, clear of the value label drawn
+// 8px above the same point or bar top (the old 20px gap let the two
+// texts touch). Callers that annotate a tall bar should also pass
+// options.padTop so the lines have room above the plot.
 function drawAnnotations(ctx, items) {
-  ctx.fillStyle = AMBER;
+  ctx.fillStyle = BRASS;
   ctx.font = '11px system-ui, -apple-system, sans-serif';
   ctx.textBaseline = 'bottom';
   items.forEach((a) => {
     a.lines.forEach((line, j) => {
-      const y = a.y - 20 - (a.lines.length - 1 - j) * 14;
+      const y = a.y - 30 - (a.lines.length - 1 - j) * 14;
       ctx.fillText(line, a.x, y);
     });
   });
@@ -154,7 +156,7 @@ export function drawLineChart(canvas, series, options = {}) {
   const n = series.length;
   const xAt = (i) => padL + (plotW * i) / (n - 1);
   const yAt = (v) => padT + plotH - ((v - min) / (max - min)) * plotH;
-  ctx.strokeStyle = NAVY;
+  ctx.strokeStyle = WINE;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   series.forEach((point, i) => {
@@ -164,7 +166,7 @@ export function drawLineChart(canvas, series, options = {}) {
   ctx.stroke();
   ctx.textAlign = 'center';
   series.forEach((point, i) => {
-    ctx.fillStyle = AMBER;
+    ctx.fillStyle = BRASS;
     ctx.beginPath();
     ctx.arc(xAt(i), yAt(point.value), 4, 0, Math.PI * 2);
     ctx.fill();
