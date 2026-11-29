@@ -1,14 +1,15 @@
-/* NusaData — redesign. Deep navy + amber editorial data style.
-   Serif display type, warm paper background, hairline rules. */
+/* NusaData — third look. Oxblood + brass on ivory, grotesque data style.
+   Sans 800 headings with tight tracking, uppercase kickers, hairline rules.
+   (Earlier looks: teal/green, then navy + amber serif.) */
 :root {
-  --navy: #0f2a4a;
-  --navy-deep: #0a1c33;
-  --amber: #d97706;
-  --ink: #14213d;
-  --muted: #5b6b7f;
-  --line: #d9dee7;
+  --wine: #6f1d2c;
+  --wine-deep: #4a121d;
+  --brass: #9c7c1e;
+  --ink: #2a2320;
+  --muted: #6b5f55;
+  --line: #ddd3c0;
   --paper: #ffffff;
-  --wash: #f5f1e8;
+  --wash: #f8f2e7;
   --radius: 6px;
 }
 
@@ -31,9 +32,9 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--navy);
+  background: var(--wine);
   color: #fff;
-  border-bottom: 3px solid var(--amber);
+  border-bottom: 3px solid var(--brass);
 }
 .top-inner {
   display: flex;
@@ -59,22 +60,20 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 4px;
-  background: var(--amber);
-  color: var(--navy-deep);
-  font-family: Georgia, "Times New Roman", serif;
+  background: var(--brass);
+  color: var(--wine-deep);
   font-weight: 800;
   font-size: 18px;
 }
 .brand-name {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 21px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 .brand-tag { font-size: 12px; opacity: 0.85; }
 .nav { display: flex; gap: 2px; flex-wrap: wrap; margin-left: auto; }
 .nav a {
-  color: #cdd8e4;
+  color: #e8dcc8;
   text-decoration: none;
   font-size: 13px;
   padding: 6px 7px;
@@ -107,46 +106,45 @@ body {
   background: #fff;
 }
 
-/* Hero */
-.hero { padding: 40px 0 8px; scroll-margin-top: 72px; }
+/* Hero — kept tight so the At a glance grid fits in the cover shot. */
+.hero { padding: 22px 0 4px; scroll-margin-top: 72px; }
 .kicker {
   margin: 0 0 6px;
-  color: var(--amber);
+  color: var(--wine);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: 12px;
 }
 h1 {
-  margin: 0 0 10px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 46px;
+  margin: 0 0 8px;
+  font-size: 38px;
+  font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
-.lede { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+.lede { font-size: 17px; color: var(--muted); max-width: 640px; margin: 0 0 14px; }
 
 /* Cards */
 .cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 12px;
 }
 .card {
   background: var(--paper);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--navy);
+  border-top: 3px solid var(--wine);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 12px;
 }
 .stat-label { margin: 0 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .stat-value {
   margin: 0 0 2px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--navy);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--wine);
 }
 .stat-sub { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
 .source { margin: 0; font-size: 12px; color: var(--muted); }
@@ -156,62 +154,62 @@ h1 {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 24px;
-  margin: 20px 0;
+  padding: 20px;
+  margin: 16px 0;
   scroll-margin-top: 72px;
 }
 .panel h2 {
   margin: 0 0 6px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 28px;
-  letter-spacing: -0.01em;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 .panel h2::after {
   content: "";
   display: block;
   width: 48px;
   height: 3px;
-  background: var(--amber);
+  background: var(--brass);
   margin-top: 8px;
 }
 .panel h3 {
   margin: 20px 0 10px;
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
-.section-intro { margin: 0 0 16px; color: var(--muted); max-width: 680px; }
+.section-intro { margin: 0 0 12px; color: var(--muted); max-width: 680px; }
 
-/* Insight callout: one striking line, navy left border on a warm wash. */
+/* Insight callout: one striking line, wine left border on a warm wash. */
 .insight {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   padding: 12px 16px;
-  border-left: 4px solid var(--navy);
-  background: #fdf6e3;
+  border-left: 4px solid var(--wine);
+  background: #fbf3d9;
   border-radius: 0 4px 4px 0;
   font-size: 15px;
   max-width: 680px;
 }
 .insight .source { font-size: 12px; }
-.note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+.note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 .caption { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 
 /* At a glance */
 .glance-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-top: 14px;
+  gap: 12px;
+  margin-top: 10px;
 }
 .glance {
-  border-top: 3px solid var(--navy);
-  padding-top: 10px;
+  border-top: 3px solid var(--wine);
+  padding-top: 8px;
 }
 .glance-value {
   margin: 0 0 2px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 .glance-label { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
 
@@ -228,7 +226,7 @@ h1 {
   padding: 7px 14px;
   cursor: pointer;
 }
-.toggle button.on { background: var(--navy); color: #fff; }
+.toggle button.on { background: var(--wine); color: #fff; }
 canvas { display: block; width: 100%; }
 
 /* Split columns */
@@ -244,8 +242,8 @@ canvas { display: block; width: 100%; }
   margin: 10px 0;
 }
 .age-label { font-size: 13px; }
-.age-track { height: 14px; background: #e9e4d6; border-radius: 999px; overflow: hidden; }
-.age-fill { height: 100%; background: var(--navy); border-radius: 999px; }
+.age-track { height: 14px; background: #eadfc9; border-radius: 999px; overflow: hidden; }
+.age-fill { height: 100%; background: var(--wine); border-radius: 999px; }
 .age-row strong { text-align: right; font-size: 14px; }
 
 /* Facts */
@@ -277,14 +275,14 @@ canvas { display: block; width: 100%; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
-thead th { background: #f5f1e8; font-size: 13px; }
+thead th { background: #f7f1e6; font-size: 13px; }
 th[data-sort] { cursor: pointer; user-select: none; }
-th[data-sort]:hover { color: var(--navy); }
+th[data-sort]:hover { color: var(--wine); }
 td.num, th.num { text-align: right; }
 td.num { font-variant-numeric: tabular-nums; }
-tbody tr:hover { background: #faf7ef; }
-tr.hl td { background: #fef3c7; }
-tr.hl td:first-child { font-weight: 700; color: var(--navy); }
+tbody tr:hover { background: #faf5ea; }
+tr.hl td { background: #f6e8c8; }
+tr.hl td:first-child { font-weight: 700; color: var(--wine); }
 td.empty { text-align: center; color: var(--muted); padding: 20px; }
 
 /* Sources */
@@ -299,7 +297,7 @@ td.empty { text-align: center; color: var(--muted); padding: 20px; }
 .sources span { font-size: 14px; color: var(--muted); }
 
 /* Footer */
-.foot { background: var(--navy-deep); color: #cdd8e4; margin-top: 32px; }
+.foot { background: var(--wine-deep); color: #e8dcc8; margin-top: 32px; }
 .foot-inner {
   display: flex;
   justify-content: space-between;
@@ -324,14 +322,14 @@ td.empty { text-align: center; color: var(--muted); padding: 20px; }
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--brass);
   color: #fff;
   font-size: 22px;
   line-height: 1;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 4px 12px rgba(111, 29, 44, 0.25);
 }
-.to-top:hover { background: var(--navy); }
+.to-top:hover { background: var(--wine); }
 
 /* Phone */
 @media (max-width: 720px) {
@@ -356,7 +354,7 @@ td.empty { text-align: center; color: var(--muted); padding: 20px; }
     gap: 2px;
     margin-left: 0;
     padding: 8px 20px 12px;
-    background: var(--navy);
+    background: var(--wine);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
   }
   .top.nav-open .nav a { display: block; padding: 10px 12px; font-size: 15px; }
